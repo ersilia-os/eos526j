@@ -1,0 +1,78 @@
+{
+  "eos_id": "eos526j",
+  "slug": "aizynthfinder",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "pointers_only",
+  "caveat": "No output is trained on its own: all four are read from a synthesis search at run time. The search uses a network trained on reactions from US patents and a list of ZINC molecules that can be bought.",
+  "licence_note": "CC0 is the licence of the original patent reactions, kept from the October record. The Zenodo deposit with the training tables is CC BY 4.0.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "top_score",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from the synthesis search at run time."
+    },
+    {
+      "name": "number_of_steps",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from the synthesis search at run time."
+    },
+    {
+      "name": "number_of_precursors",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from the synthesis search at run time."
+    },
+    {
+      "name": "number_of_precursors_in_stock",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from the synthesis search at run time."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "uspto-templates",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "Reactions from US patents with their reaction templates (uspto_template_library.csv and selected_reactions.csv)",
+      "label_type": "multiclass",
+      "label_rule": "the reaction template, one of 42,554",
+      "label_origin": "computed",
+      "reason_code": "public_dataset",
+      "reason": "Public reaction data (1.2 GB for the two tables), so it is linked; the rows are reactions, not single molecules.",
+      "dataset_url": "https://zenodo.org/records/7341155",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://doi.org/10.6084/m9.figshare.5104873",
+      "data_license_basis": "database-terms",
+      "evidence": "main.py uses the USPTO expansion network and the ZINC list; config.yml also loads a ring-breaker and a filter network that are not selected. The files have the same sizes as Zenodo 7797465 and 7341155 (December 2026 review); 42,554 templates counted in the templates file.",
+      "confidence": "medium",
+      "note": "The number of reactions was not counted."
+    },
+    {
+      "name": "zinc-stock",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "ZINC molecules that can be bought (zinc_stock_17_04_20.hdf5)",
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The search stops at these molecules; the file is stored with the model in eosvc.",
+      "dataset_url": "https://ndownloader.figshare.com/files/23086469",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "config.yml, stock zinc; same size as the figshare file (663,232,280 bytes, December 2026 review)",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage table)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
